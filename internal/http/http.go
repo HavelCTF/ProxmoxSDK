@@ -61,7 +61,7 @@ func DoRequest[R any](ctx context.Context, c *client.Client, content RequestCont
 
 	var response R
 	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
-		return nil, fmt.Errorf("[%s] failed to decode version response: %w", c.UUID(), err)
+		return nil, fmt.Errorf("[%s] (%s) failed to decode response: %w", c.UUID(), content.Endpoint, err)
 	}
 	return &response, nil
 }
