@@ -20,6 +20,18 @@ func TestNodeService(t *testing.T) {
 	assert.Equal(t, "testnode", nodeService.Node())
 }
 
+func TestGetNodesInvalidJSON(t *testing.T) {
+	defer gock.Off()
+	mockClient := initTestClient()
+	mocks.NodesInvalidJSON(mockClient.BaseURL())
+
+	_, err := mockClient.GetNodes()
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "/nodes")
+	assert.NotContains(t, err.Error(), "version")
+	assert.True(t, gock.IsDone())
+}
+
 func TestGetNodes(t *testing.T) {
 	defer gock.Off()
 	mockClient := initTestClient()

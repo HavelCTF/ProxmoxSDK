@@ -5,6 +5,10 @@ package mocks
 
 import "github.com/h2non/gock"
 
+func NodesInvalidJSON(baseUrl string) {
+	gock.New(baseUrl).Get("/nodes").Reply(200).BodyString("not json")
+}
+
 func Nodes(baseUrl string) {
 	gock.New(baseUrl).Get("/nodes").Reply(200).JSON(`
 {
